@@ -15,10 +15,12 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.29.3'
           channel: 'stable'
       - run: flutter pub get
-      - run: flutter build apk --release --target-platform android-arm
+      - run: flutter build apk --release --target-platform android-arm --android-skip-build-dependency-validation
       - uses: actions/upload-artifact@v4
         with:
           name: smt101-32bit-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
